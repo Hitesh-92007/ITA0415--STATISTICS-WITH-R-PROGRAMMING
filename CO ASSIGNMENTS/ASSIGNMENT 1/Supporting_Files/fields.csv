@@ -1,0 +1,6 @@
+field_id,farm_id,area_ha,soil_type
+P001,F001,4.0,Loam
+P002,F001,3.5,Clay
+P003,F002,5.0,Loam
+P004,F002,2.0,Sandy
+P005,F003,6.0,Clay

@@ -1,0 +1,4 @@
+"observation_id","field_id","crop","observed_on","soil_moisture","soil_moisture_unit","rainfall","rainfall_unit","yield","yield_unit","sensor_id","rejection_reason"
+"O005","P005","Maize","2026-12-21","110","percent","5","mm","4.8","t/ha","S02","soil moisture is outside 0-100 percent"
+"O007","P999","Paddy","2026-12-22","29","percent","4","mm","4.0","t/ha","S01","unknown field_id"
+"O008","P004","Cotton","2026-12-22","29","percent","wet","mm","2.6","t/ha","S03","rainfall is not numeric"

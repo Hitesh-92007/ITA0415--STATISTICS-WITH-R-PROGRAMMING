@@ -1,0 +1,95 @@
+ITA0415 ASSIGNMENT 1 - BASE R EXECUTION
+Dataset: small synthetic classroom example; not field-collected data.
+R version: R version 4.6.2 (2026-10-29 ucrt) 
+
+TASK 1 - PLATFORM ENQUIRY AND DATA ARCHITECTURE
+Scope: Small, base-R teaching prototype using synthetic examples 
+
+Enquiry and design decisions
+           area
+  Farm identity
+ Field identity
+      Crop plan
+   Measurements
+        Quality
+      Reporting
+                                                                  question
+       Which stable ID identifies each farm and who maintains its profile?
+   Can a field belong to more than one farm, and how is its area recorded?
+                                 Which crop names and seasons are allowed?
+      Which sensor values, units, timestamps, and field IDs are collected?
+ How are missing, malformed, out-of-range, and duplicate readings handled?
+                         Which farm-by-crop summaries should the user see?
+                                                                             design_response
+           One unique farm_id per farm; keep name, district, and total area in a data frame.
+                           One field belongs to one farm in this prototype; link by farm_id.
+                               Use a factor with declared crop levels for consistent labels.
+            Keep one observation per row with field_id, date, crop, value, and unit columns.
+ Parse numeric values explicitly, validate units and ranges, and preserve rejection reasons.
+          Aggregate observed yield by farm and crop; preserve unobserved combinations as NA.
+
+Entity representation
+               entity            key R_representation
+                 Farm        farm_id       data.frame
+                Field       field_id       data.frame
+          Observation observation_id       data.frame
+        Crop category           crop           factor
+ Sensor configuration      sensor_id       named list
+                                  relationship
+               One farm has one or more fields
+             Each field references one farm_id
+      Each observation references one field_id
+ Each observation uses one declared crop level
+         Stores units and valid range metadata
+
+Flow: Farm and field catalogues -> Raw sensor observations -> Validation and cleaning -> Prepared observations -> Farm-by-crop matrix and summaries
+
+TASK 2 - FARM AND FIELD CORE DATA
+Validation passed: TRUE 
+ farm_id    farm_name district area_ha field_count
+    F001 Green Valley    Salem    12.5           2
+    F002    Riverbend Namakkal     8.0           2
+    F003     Hillview    Erode    10.2           1
+Farm district type: factor 
+Field soil type: factor 
+
+TASK 3 - MEASUREMENT-SAFE PREPARATION
+Input rows: 8  Accepted: 5  Rejected: 3 
+Accepted observations (soil moisture missing is explicitly flagged):
+ observation_id field_id   crop observed_on soil_moisture_pct
+           O001     P001  Paddy  2026-12-20              28.5
+           O002     P002  Maize  2026-12-20              31.0
+           O003     P003  Paddy  2026-12-21              34.0
+           O004     P004 Cotton  2026-12-21                NA
+           O006     P005  Maize  2026-12-22              36.0
+ soil_moisture_missing rainfall_mm yield_t_ha sensor_id
+                 FALSE        12.0        4.2       S01
+                 FALSE         0.0        3.8       S02
+                 FALSE         6.5        5.1       S01
+                  TRUE         3.0        2.4       S03
+                 FALSE         5.0        4.8       S02
+Rejected observations and reasons:
+ observation_id                       rejection_reason
+           O005 soil moisture is outside 0-100 percent
+           O007                       unknown field_id
+           O008                rainfall is not numeric
+
+TASK 4 - FARM-BY-CROP MATRIX PROCESSING
+Cell value: mean valid yield in tonnes per hectare; NA means no observation.
+     Cotton Maize Paddy
+F001     NA   3.8   4.2
+F002    2.4    NA   5.1
+F003     NA   4.8    NA
+Mean yield by farm (t/ha):
+F001 F002 F003 
+4.00 3.75 4.80 
+Mean yield by crop (t/ha):
+Cotton  Maize  Paddy 
+  2.40   4.30   4.65 
+
+TESTS: 13 assertions passed.
+null device 
+          1 
+Generated: prepared_measurements.csv, rejected_measurements.csv, farm_crop_matrix.csv, farm_crop_yield_plot.png
+
+All four task modules completed.

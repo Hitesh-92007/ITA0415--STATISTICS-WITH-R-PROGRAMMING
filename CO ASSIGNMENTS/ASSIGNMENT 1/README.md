@@ -8,17 +8,19 @@
 
 This package covers the ten task headings visible in the Classroom screenshots and a final architecture defense:
 
-1. Platform enquiry and data architecture blueprint
-2. Farm and field core-data representation
-3. Measurement-safe data preparation
-4. Farm-by-crop matrix processing engine
-5. Multi-dimensional farm observation array model
-6. Integrated farm record, factor, and data-frame layer
-7. Object-oriented farm/crop model using base-R S3 classes
-8. Reusable R function library
-9. Integration, testing, and refinement
-10. Evidence-based scalability and maintainability evaluation
-11. Final design challenge: defend the architecture under a changed agricultural requirement
+| Task | Topic | Task notes |
+|---|---|---|
+| 1 | Platform enquiry and data architecture blueprint | [Task 1](Task_1_Platform_Enquiry_and_Architecture/README.md) |
+| 2 | Farm and field core-data representation | [Task 2](Task_2_Farm_and_Field_Core_Data/README.md) |
+| 3 | Measurement-safe data preparation | [Task 3](Task_3_Measurement_Safe_Preparation/README.md) |
+| 4 | Farm-by-crop matrix processing engine | [Task 4](Task_4_Farm_by_Crop_Matrix_Engine/README.md) |
+| 5 | Multi-dimensional farm observation array model | [Task 5](Task_5_Multi_Dimensional_Observation_Array/README.md) |
+| 6 | Integrated farm record, factor, and data-frame layer | [Task 6](Task_6_Integrated_Farm_Record_Factor_Data_Frame/README.md) |
+| 7 | Object-oriented farm/crop model using base-R S3 classes | [Task 7](Task_7_Object_Oriented_Farm_Crop_Model/README.md) |
+| 8 | Reusable R function library | [Task 8](Task_8_Reusable_R_Function_Library/README.md) |
+| 9 | Integration, testing, and refinement | [Task 9](Task_9_Integration_Test_and_Refinement/README.md) |
+| 10 | Evidence-based scalability and maintainability evaluation | [Task 10](Task_10_Scalability_and_Maintainability/README.md) |
+| Final | Defend the final architecture under a changed agricultural requirement | [Final defense](Task_11_Final_Architecture_Defense/README.md) |
 
 ## Run
 
@@ -39,6 +41,8 @@ The project uses base R and has no external package dependency. The run writes t
 - `Report/ITA0415_Assignment1_Report.docx` and `.pdf` — consolidated report, task analyses, results, charts, and complete source-code appendix
 - Each `Task_.../README.md` contains its own analysis, pseudocode, result, limitation, and source/evidence links
 
+Open the [consolidated Word report](Report/ITA0415_Assignment1_Report.docx) or [consolidated PDF report](Report/ITA0415_Assignment1_Report.pdf).
+
 ## Interpretation and assumptions
 
 The screenshots provide the task titles but do not show a detailed question sheet, rubric, required dataset, or exact values for the changed final requirement. The task documents state a working interpretation. All farm, sensor, yield, and water data are synthetic. The final defense uses an explicitly labelled example change: add Millet and a 3,000-litre per-field weekly water cap. Replace that example if the instructor provides a different change.
@@ -55,3 +59,4 @@ The sample checks are teaching rules, not agronomic recommendations: soil moistu
 ## Course-note references
 
 The design uses the supplied notes on R basics and script execution; variables, data types, and conversion; functions and validation; and lists, matrices, arrays, factors, and data frames. No external packages are required.
+

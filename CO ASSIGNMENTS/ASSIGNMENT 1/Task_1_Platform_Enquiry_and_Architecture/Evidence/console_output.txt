@@ -1,0 +1,58 @@
+TASK 1 - PLATFORM ENQUIRY AND DATA ARCHITECTURE
+Scope: Base-R classroom prototype using the supplied task headings and synthetic observations. 
+
+Enquiry and design decisions
+           area
+  Farm identity
+ Field identity
+      Crop plan
+   Observations
+        Quality
+      Reporting
+         Growth
+                                                                               question
+                                What stable identifier and profile does each farm need?
+                    Does each field belong to one farm, and how is field area recorded?
+                   Which crops are grown, and must categories be ordered or extendable?
+                   Which sensor values, units, timestamps, and field IDs are collected?
+              How are missing, malformed, out-of-range, and duplicate readings handled?
+                                Which farm, field, crop, and time summaries are needed?
+ How will new crops, sensors, and seasons be introduced without rewriting the pipeline?
+                                                                                design_response
+                                       Use a unique farm_id and a data-frame row for each farm.
+                       Use a unique field_id and a foreign-key farm_id; require positive areas.
+                      Store observed crop labels as factors with explicit, configurable levels.
+                              Use one observation per row with explicit value and unit columns.
+ Parse strictly, validate ranges, allow flagged missing moisture, and retain rejection reasons.
+      Keep farm/field/observation tables and derive matrices and summaries from validated rows.
+ Keep levels and measurement definitions configurable; add validation and tests for extensions.
+
+Core entities
+               entity            key R_representation
+                 Farm        farm_id   data.frame row
+                Field       field_id   data.frame row
+          Observation observation_id   data.frame row
+                 Crop           crop           factor
+ Sensor configuration      sensor_id       named list
+                                        relationship
+                     One farm has one or more fields
+                   Each field references one farm_id
+            Each observation references one field_id
+             Each row uses one configured crop level
+ Metadata describes sensor units and accepted values
+
+Priority order
+                requirement priority
+ Correct farm/field linkage Critical
+        Measurement quality Critical
+               Traceability     High
+           Useful summaries     High
+              Extensibility   Medium
+                                                                             reason
+                          Incorrect linkage assigns observations to the wrong farm.
+                          Invalid values can mislead crop and irrigation decisions.
+                           IDs, dates, units, and rejection reasons support review.
+                              Managers need crop and farm summaries for monitoring.
+ A later crop or sensor should require configuration and tests, not a full rewrite.
+
+Flow: Farm and field catalogues -> Raw sensor observations -> Validated observations -> Arrays and farm-by-crop summaries -> Reports and extension checks

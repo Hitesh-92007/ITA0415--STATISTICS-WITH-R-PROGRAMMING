@@ -1,0 +1,3 @@
+TASK 8 - REUSABLE FUNCTION LIBRARY
+Reusable agriculture function library (base R)
+Functions: architecture, make_core_data, validate_core_data, prepare_measurements, build_farm_crop_matrix, build_observation_array, build_integrated_record, new_farm_record, new_crop_record

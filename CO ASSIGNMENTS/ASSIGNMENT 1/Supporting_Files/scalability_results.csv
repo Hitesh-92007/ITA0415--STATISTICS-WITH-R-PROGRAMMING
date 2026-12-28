@@ -1,0 +1,4 @@
+"rows","median_summary_seconds","rows_per_second","input_size_mb","repetitions"
+1000,0.00999999999999979,1e+05,0.026,5
+10000,0.02,5e+05,0.198,5
+50000,0.0800000000000001,625000,0.961,5

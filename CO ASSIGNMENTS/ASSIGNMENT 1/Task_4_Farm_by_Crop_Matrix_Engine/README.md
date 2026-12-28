@@ -1,31 +1,29 @@
 # Task 4 — Farm-by-Crop Matrix Processing Engine
 
-## Processing choice
+**Student:** Hitesh C  
+**Register number:** 192524005
 
-The engine joins accepted observations to their farm through `field_id`, then calculates mean yield in tonnes per hectare for each observed farm/crop pair. It constructs a numeric matrix with farms as rows and crop levels as columns. A cell with no accepted observation stays `NA`; it is not changed to zero because absence of a measurement is not proof of zero yield.
+## Objective
 
-## Pseudocode
+Join accepted observations to farm IDs and calculate mean yield for each observed farm/crop pair.
+
+## Design and pseudocode
 
 ```text
-JOIN accepted observations to fields using field_id
-GROUP by farm_id and crop
-CALCULATE mean yield_t_ha for each observed group
-INITIALISE a farm-by-crop matrix with NA
-FILL cells for groups that have observations
-CALCULATE farm and crop means over observed cells only
-RETURN matrix, means, and cell-level table
+JOIN observations to fields; GROUP by farm and crop; CALCULATE mean yield; initialise a matrix to NA; FILL observed cells; calculate means over observed cells; RETURN matrix and summaries.
 ```
 
-## Expected sample results
+## Implementation
 
-| Farm | Cotton | Maize | Paddy | Farm mean (t/ha) |
-|---|---:|---:|---:|---:|
-| F001 | NA | 3.8 | 4.2 | 4.00 |
-| F002 | 2.4 | NA | 5.1 | 3.75 |
-| F003 | NA | 4.8 | NA | 4.80 |
+The R implementation is [`Source_Code/task4_matrix_engine.R`](../Source_Code/task4_matrix_engine.R). The complete execution is reproducible with `Rscript Source_Code/run_all.R` from the assignment root.
 
-Crop means are Cotton 2.40, Maize 4.30, and Paddy 4.65 t/ha. They use observed cells only.
+## Result and evidence
 
-## Complexity
+Observed cells: F001/Maize 3.8, F001/Paddy 4.2, F002/Cotton 2.4, F002/Paddy 5.1, and F003/Maize 4.8 t/ha. Crop means: 2.40, 4.30, and 4.65 t/ha.
 
-For `N` accepted records, `F` farms, and `C` crops, the matrix requires `O(F*C)` space. Joining/grouping may sort records, so the practical cost is approximately `O(N log N + F*C)` time, depending on R's implementation and data ordering. The final matrix is small for this teaching sample.
+The actual run and task output excerpt are recorded in [`Evidence/console_output.txt`](Evidence/console_output.txt). The complete console transcript is in [`Supporting_Files/execution_output.txt`](../Supporting_Files/execution_output.txt); machine-readable results are in the relevant CSV files under `Supporting_Files/`. The consolidated report in `Report/` includes this task, calculations, evidence, and source listings.
+
+## Complexity and limitation
+
+Grouping cost depends on base-R internals and is approximately O(N log N) when sorting is used. Matrix work is O(F*C + N); matrix space is O(F*C).
+

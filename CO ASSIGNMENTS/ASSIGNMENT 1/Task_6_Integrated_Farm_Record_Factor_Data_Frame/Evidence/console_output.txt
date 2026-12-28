@@ -1,0 +1,7 @@
+TASK 6 - INTEGRATED FARM, FACTOR, AND DATA-FRAME LAYER
+Farms: 3  Fields: 5  Observations: 5 
+Crop factor levels: Cotton, Maize, Paddy 
+Crop counts:
+
+Cotton  Maize  Paddy 
+     1      2      2

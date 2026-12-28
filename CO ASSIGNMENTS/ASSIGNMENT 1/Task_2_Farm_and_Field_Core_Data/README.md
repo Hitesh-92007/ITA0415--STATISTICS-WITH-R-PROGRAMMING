@@ -1,27 +1,29 @@
-# Task 2 — Farm and Field Core-Data Representation
+# Task 2 — Robust Farm and Field Core-Data Representation
 
-## Data design
+**Student:** Hitesh C  
+**Register number:** 192524005
 
-`farms.csv` stores a stable `farm_id`, farm name, district, and total hectares. `fields.csv` stores a stable `field_id`, its parent `farm_id`, field area, and soil type. This is a one-to-many relationship: a farm can contain several fields; each field points to one farm.
+## Objective
 
-The R module converts district and soil type to factors and groups the two data frames in a named list. It checks required columns, missing or duplicate identifiers, positive finite area, allowed soil levels, and unknown farm references.
+Represent farms and fields as rectangular data frames, categories as factors, and their relationship with stable IDs.
 
-## Pseudocode
+## Design and pseudocode
 
 ```text
-READ farm and field tables
-CONVERT district and soil categories to factors
-CHECK required columns and identifiers
-CHECK all areas are positive finite numbers
-CHECK each field's farm_id exists in the farm table
-IF any check fails, RETURN the errors
-ELSE return the validated list and a field-count summary
+READ farm and field tables; CONVERT district and soil labels to factors; CHECK schema, unique IDs, positive areas, valid soil levels, foreign keys, and field-area totals; RETURN data and validation result.
 ```
 
-## Test cases
+## Implementation
 
-The sample contains three farms and five fields, including multiple fields under a farm. The integrated harness checks that the valid data passes and reports field counts of 2, 2, and 1. The validation function also defines explicit error paths for duplicate IDs, missing columns, non-positive area, invalid soil type, and orphan fields.
+The R implementation is [`Source_Code/task2_core_data.R`](../Source_Code/task2_core_data.R). The complete execution is reproducible with `Rscript Source_Code/run_all.R` from the assignment root.
 
-## Complexity
+## Result and evidence
 
-For `F` farms and `L` fields, validation and summary operations are linear in the input sizes for this small design, approximately `O(F + L)` time and `O(F + L)` storage for the inputs and grouped result. Factors provide controlled labels; they do not replace validation of the source records.
+Validation passed for 3 farms and 5 fields. Farm field counts are 2, 2, and 1. Duplicate IDs, invalid areas, unknown farms, and area overflow are checked.
+
+The actual run and task output excerpt are recorded in [`Evidence/console_output.txt`](Evidence/console_output.txt). The complete console transcript is in [`Supporting_Files/execution_output.txt`](../Supporting_Files/execution_output.txt); machine-readable results are in the relevant CSV files under `Supporting_Files/`. The consolidated report in `Report/` includes this task, calculations, evidence, and source listings.
+
+## Complexity and limitation
+
+For F farms and L fields, scans and key checks are approximately O(F + L) expected time; data and summary storage are O(F + L). Exact costs depend on base-R operations.
+

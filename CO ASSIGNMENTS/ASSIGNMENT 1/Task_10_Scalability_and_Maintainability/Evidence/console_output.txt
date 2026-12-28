@@ -1,0 +1,13 @@
+TASK 10 - SCALABILITY BENCHMARK
+Measured on this Windows R session; median of 5 runs per size.
+  rows median_summary_seconds rows_per_second input_size_mb repetitions
+  1000                   0.01          100000         0.026           5
+ 10000                   0.02          500000         0.198           5
+ 50000                   0.08          625000         0.961           5
+null device 
+          1 
+null device 
+          1 
+
+Generated supporting evidence: test_results.csv, scalability_results.csv, farm_crop_matrix.csv, observation_array_long.csv, plots, and session_info.txt.
+ASSIGNMENT COMPLETE: all 10 topics and the final design challenge were executed.

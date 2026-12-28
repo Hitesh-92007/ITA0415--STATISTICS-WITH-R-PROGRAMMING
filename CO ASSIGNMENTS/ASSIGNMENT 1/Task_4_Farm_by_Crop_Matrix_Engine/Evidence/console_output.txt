@@ -1,0 +1,9 @@
+TASK 4 - FARM-BY-CROP MATRIX PROCESSING
+Cell = mean accepted yield in t/ha; NA = no observed value.
+     Cotton Maize Paddy
+F001     NA   3.8   4.2
+F002    2.4    NA   5.1
+F003     NA   4.8    NA
+Crop mean yields (t/ha):
+Cotton  Maize  Paddy 
+  2.40   4.30   4.65

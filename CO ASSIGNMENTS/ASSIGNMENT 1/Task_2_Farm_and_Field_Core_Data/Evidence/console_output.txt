@@ -1,0 +1,6 @@
+TASK 2 - FARM AND FIELD CORE DATA
+Core validation passed: TRUE 
+ farm_id    farm_name district area_ha field_count
+    F001 Green Valley    Salem    12.5           2
+    F002    Riverbend Namakkal     8.0           2
+    F003     Hillview    Erode    10.2           1

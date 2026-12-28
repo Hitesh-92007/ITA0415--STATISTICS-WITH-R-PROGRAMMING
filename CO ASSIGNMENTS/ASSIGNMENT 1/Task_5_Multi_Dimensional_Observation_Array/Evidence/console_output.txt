@@ -1,0 +1,4 @@
+TASK 5 - MULTI-DIMENSIONAL OBSERVATION ARRAY
+Dimensions (field x metric x date): 5 x 3 x 3 
+Observed cells: 14 of 45 
+Example P001 yield on 2026-12-20: 4.2 t/ha

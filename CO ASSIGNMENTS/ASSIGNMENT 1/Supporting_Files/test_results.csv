@@ -1,0 +1,24 @@
+"test","passed"
+"farm-field keys and areas are valid",TRUE
+"farm districts are factors",TRUE
+"field soil types are factors",TRUE
+"farm IDs are unique",TRUE
+"field IDs are unique",TRUE
+"measurement input has 8 rows",TRUE
+"missing moisture is retained and flagged",TRUE
+"out-of-range moisture is rejected",TRUE
+"unknown field is rejected",TRUE
+"nonnumeric rainfall is rejected",TRUE
+"zero rainfall is accepted",TRUE
+"matrix dimensions match farms and crop levels",TRUE
+"unobserved matrix cells remain NA",TRUE
+"matrix cell mean matches hand calculation",TRUE
+"observation array has three dimensions",TRUE
+"observation array retains missing cells",TRUE
+"integrated record links observations to farms",TRUE
+"integrated crop column is a factor",TRUE
+"farm model uses S3 class",TRUE
+"crop model uses S3 class",TRUE
+"function library exposes the core API",TRUE
+"changed requirement adds Millet",TRUE
+"water cap flags the test field",TRUE

@@ -1,0 +1,16 @@
+TASK 7 - S3 FARM AND CROP CLASSES
+Farm record:Green Valley(F001)
+Fields: 2  | Observations: 2 
+Crop: Paddy  | Season: Monsoon  | Target yield: 5 t/ha
+Farm summary:
+$farm_id
+[1] "F001"
+
+$fields
+[1] 2
+
+$observations
+[1] 2
+
+$mean_yield_t_ha
+[1] 4

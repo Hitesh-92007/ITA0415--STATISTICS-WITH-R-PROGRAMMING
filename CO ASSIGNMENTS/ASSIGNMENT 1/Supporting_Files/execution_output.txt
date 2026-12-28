@@ -1,95 +1,194 @@
-ITA0415 ASSIGNMENT 1 - BASE R EXECUTION
-Dataset: small synthetic classroom example; not field-collected data.
+ITA0415 STATISTICS WITH R PROGRAMMING - ASSIGNMENT 1
+Student: Hitesh C | Register number: 192524005
 R version: R version 4.6.2 (2026-10-29 ucrt) 
+All input data are synthetic classroom examples.
+The classroom screenshots provided task titles; specific values and the final changed requirement are stated assumptions.
 
 TASK 1 - PLATFORM ENQUIRY AND DATA ARCHITECTURE
-Scope: Small, base-R teaching prototype using synthetic examples 
+Scope: Base-R classroom prototype using the supplied task headings and synthetic observations. 
 
 Enquiry and design decisions
            area
   Farm identity
  Field identity
       Crop plan
-   Measurements
+   Observations
         Quality
       Reporting
-                                                                  question
-       Which stable ID identifies each farm and who maintains its profile?
-   Can a field belong to more than one farm, and how is its area recorded?
-                                 Which crop names and seasons are allowed?
-      Which sensor values, units, timestamps, and field IDs are collected?
- How are missing, malformed, out-of-range, and duplicate readings handled?
-                         Which farm-by-crop summaries should the user see?
-                                                                             design_response
-           One unique farm_id per farm; keep name, district, and total area in a data frame.
-                           One field belongs to one farm in this prototype; link by farm_id.
-                               Use a factor with declared crop levels for consistent labels.
-            Keep one observation per row with field_id, date, crop, value, and unit columns.
- Parse numeric values explicitly, validate units and ranges, and preserve rejection reasons.
-          Aggregate observed yield by farm and crop; preserve unobserved combinations as NA.
+         Growth
+                                                                               question
+                                What stable identifier and profile does each farm need?
+                    Does each field belong to one farm, and how is field area recorded?
+                   Which crops are grown, and must categories be ordered or extendable?
+                   Which sensor values, units, timestamps, and field IDs are collected?
+              How are missing, malformed, out-of-range, and duplicate readings handled?
+                                Which farm, field, crop, and time summaries are needed?
+ How will new crops, sensors, and seasons be introduced without rewriting the pipeline?
+                                                                                design_response
+                                       Use a unique farm_id and a data-frame row for each farm.
+                       Use a unique field_id and a foreign-key farm_id; require positive areas.
+                      Store observed crop labels as factors with explicit, configurable levels.
+                              Use one observation per row with explicit value and unit columns.
+ Parse strictly, validate ranges, allow flagged missing moisture, and retain rejection reasons.
+      Keep farm/field/observation tables and derive matrices and summaries from validated rows.
+ Keep levels and measurement definitions configurable; add validation and tests for extensions.
 
-Entity representation
+Core entities
                entity            key R_representation
-                 Farm        farm_id       data.frame
-                Field       field_id       data.frame
-          Observation observation_id       data.frame
-        Crop category           crop           factor
+                 Farm        farm_id   data.frame row
+                Field       field_id   data.frame row
+          Observation observation_id   data.frame row
+                 Crop           crop           factor
  Sensor configuration      sensor_id       named list
-                                  relationship
-               One farm has one or more fields
-             Each field references one farm_id
-      Each observation references one field_id
- Each observation uses one declared crop level
-         Stores units and valid range metadata
+                                        relationship
+                     One farm has one or more fields
+                   Each field references one farm_id
+            Each observation references one field_id
+             Each row uses one configured crop level
+ Metadata describes sensor units and accepted values
 
-Flow: Farm and field catalogues -> Raw sensor observations -> Validation and cleaning -> Prepared observations -> Farm-by-crop matrix and summaries
+Priority order
+                requirement priority
+ Correct farm/field linkage Critical
+        Measurement quality Critical
+               Traceability     High
+           Useful summaries     High
+              Extensibility   Medium
+                                                                             reason
+                          Incorrect linkage assigns observations to the wrong farm.
+                          Invalid values can mislead crop and irrigation decisions.
+                           IDs, dates, units, and rejection reasons support review.
+                              Managers need crop and farm summaries for monitoring.
+ A later crop or sensor should require configuration and tests, not a full rewrite.
+
+Flow: Farm and field catalogues -> Raw sensor observations -> Validated observations -> Arrays and farm-by-crop summaries -> Reports and extension checks
 
 TASK 2 - FARM AND FIELD CORE DATA
-Validation passed: TRUE 
+Core validation passed: TRUE 
  farm_id    farm_name district area_ha field_count
     F001 Green Valley    Salem    12.5           2
     F002    Riverbend Namakkal     8.0           2
     F003     Hillview    Erode    10.2           1
-Farm district type: factor 
-Field soil type: factor 
 
-TASK 3 - MEASUREMENT-SAFE PREPARATION
-Input rows: 8  Accepted: 5  Rejected: 3 
-Accepted observations (soil moisture missing is explicitly flagged):
+TASK 3 - MEASUREMENT-SAFE DATA PREPARATION
+Rows: 8  | accepted: 5  | rejected: 3 
+Accepted observations (missing moisture is flagged, not imputed):
  observation_id field_id   crop observed_on soil_moisture_pct
            O001     P001  Paddy  2026-12-20              28.5
            O002     P002  Maize  2026-12-20              31.0
            O003     P003  Paddy  2026-12-21              34.0
            O004     P004 Cotton  2026-12-21                NA
            O006     P005  Maize  2026-12-22              36.0
- soil_moisture_missing rainfall_mm yield_t_ha sensor_id
-                 FALSE        12.0        4.2       S01
-                 FALSE         0.0        3.8       S02
-                 FALSE         6.5        5.1       S01
-                  TRUE         3.0        2.4       S03
-                 FALSE         5.0        4.8       S02
+ soil_moisture_missing rainfall_mm yield_t_ha water_litres sensor_id
+                 FALSE        12.0        4.2         1200       S01
+                 FALSE         0.0        3.8          900       S02
+                 FALSE         6.5        5.1         1800       S01
+                  TRUE         3.0        2.4          750       S03
+                 FALSE         5.0        4.8         1000       S02
 Rejected observations and reasons:
- observation_id                       rejection_reason
-           O005 soil moisture is outside 0-100 percent
-           O007                       unknown field_id
-           O008                rainfall is not numeric
+ observation_id                    rejection_reason
+           O005 soil moisture outside 0-100 percent
+           O007                    unknown field_id
+           O008             rainfall is not numeric
 
 TASK 4 - FARM-BY-CROP MATRIX PROCESSING
-Cell value: mean valid yield in tonnes per hectare; NA means no observation.
+Cell = mean accepted yield in t/ha; NA = no observed value.
      Cotton Maize Paddy
 F001     NA   3.8   4.2
 F002    2.4    NA   5.1
 F003     NA   4.8    NA
-Mean yield by farm (t/ha):
-F001 F002 F003 
-4.00 3.75 4.80 
-Mean yield by crop (t/ha):
+Crop mean yields (t/ha):
 Cotton  Maize  Paddy 
   2.40   4.30   4.65 
 
-TESTS: 13 assertions passed.
+TASK 5 - MULTI-DIMENSIONAL OBSERVATION ARRAY
+Dimensions (field x metric x date): 5 x 3 x 3 
+Observed cells: 14 of 45 
+Example P001 yield on 2026-12-20: 4.2 t/ha
+
+TASK 6 - INTEGRATED FARM, FACTOR, AND DATA-FRAME LAYER
+Farms: 3  Fields: 5  Observations: 5 
+Crop factor levels: Cotton, Maize, Paddy 
+Crop counts:
+
+Cotton  Maize  Paddy 
+     1      2      2 
+
+TASK 7 - S3 FARM AND CROP CLASSES
+Farm record:Green Valley(F001)
+Fields: 2  | Observations: 2 
+Crop: Paddy  | Season: Monsoon  | Target yield: 5 t/ha
+Farm summary:
+$farm_id
+[1] "F001"
+
+$fields
+[1] 2
+
+$observations
+[1] 2
+
+$mean_yield_t_ha
+[1] 4
+
+
+TASK 8 - REUSABLE FUNCTION LIBRARY
+Reusable agriculture function library (base R)
+Functions: architecture, make_core_data, validate_core_data, prepare_measurements, build_farm_crop_matrix, build_observation_array, build_integrated_record, new_farm_record, new_crop_record 
+
+FINAL DESIGN CHALLENGE - CHANGED AGRICULTURAL REQUIREMENT
+Working scenario: add Millet and a per-field weekly cap of 3000 L.
+Retain the core architecture; extend configuration, schema validation, and tests. 
+Expanded farm-by-crop matrix:
+     Cotton Maize Paddy Millet
+F001     NA   3.8   4.2     NA
+F002    2.4    NA   5.1    3.4
+F003     NA   4.8    NA     NA
+Water-cap check (the example data cover one sample week):
+ field_id weekly_water_litres within_cap weekly_water_cap_l
+     P001                1200       TRUE               3000
+     P002                 900       TRUE               3000
+     P003                3400      FALSE               3000
+     P004                 750       TRUE               3000
+     P005                1000       TRUE               3000
+
+TASK 9 - INTEGRATION TESTS
+                                          test passed
+           farm-field keys and areas are valid   TRUE
+                    farm districts are factors   TRUE
+                  field soil types are factors   TRUE
+                           farm IDs are unique   TRUE
+                          field IDs are unique   TRUE
+                  measurement input has 8 rows   TRUE
+      missing moisture is retained and flagged   TRUE
+             out-of-range moisture is rejected   TRUE
+                     unknown field is rejected   TRUE
+               nonnumeric rainfall is rejected   TRUE
+                     zero rainfall is accepted   TRUE
+ matrix dimensions match farms and crop levels   TRUE
+             unobserved matrix cells remain NA   TRUE
+     matrix cell mean matches hand calculation   TRUE
+        observation array has three dimensions   TRUE
+       observation array retains missing cells   TRUE
+ integrated record links observations to farms   TRUE
+            integrated crop column is a factor   TRUE
+                      farm model uses S3 class   TRUE
+                      crop model uses S3 class   TRUE
+         function library exposes the core API   TRUE
+               changed requirement adds Millet   TRUE
+                water cap flags the test field   TRUE
+Tests passed: 23 of 23 
+
+TASK 10 - SCALABILITY BENCHMARK
+Measured on this Windows R session; median of 5 runs per size.
+  rows median_summary_seconds rows_per_second input_size_mb repetitions
+  1000                   0.01          100000         0.026           5
+ 10000                   0.02          500000         0.198           5
+ 50000                   0.08          625000         0.961           5
 null device 
           1 
-Generated: prepared_measurements.csv, rejected_measurements.csv, farm_crop_matrix.csv, farm_crop_yield_plot.png
+null device 
+          1 
 
-All four task modules completed.
+Generated supporting evidence: test_results.csv, scalability_results.csv, farm_crop_matrix.csv, observation_array_long.csv, plots, and session_info.txt.
+ASSIGNMENT COMPLETE: all 10 topics and the final design challenge were executed.

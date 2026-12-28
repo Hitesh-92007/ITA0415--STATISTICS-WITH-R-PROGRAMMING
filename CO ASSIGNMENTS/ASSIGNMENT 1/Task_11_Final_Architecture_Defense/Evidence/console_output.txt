@@ -1,0 +1,15 @@
+FINAL DESIGN CHALLENGE - CHANGED AGRICULTURAL REQUIREMENT
+Working scenario: add Millet and a per-field weekly cap of 3000 L.
+Retain the core architecture; extend configuration, schema validation, and tests. 
+Expanded farm-by-crop matrix:
+     Cotton Maize Paddy Millet
+F001     NA   3.8   4.2     NA
+F002    2.4    NA   5.1    3.4
+F003     NA   4.8    NA     NA
+Water-cap check (the example data cover one sample week):
+ field_id weekly_water_litres within_cap weekly_water_cap_l
+     P001                1200       TRUE               3000
+     P002                 900       TRUE               3000
+     P003                3400      FALSE               3000
+     P004                 750       TRUE               3000
+     P005                1000       TRUE               3000
